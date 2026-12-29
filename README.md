@@ -100,11 +100,3 @@ python run_fig4_infonce_30noise.py
 python run_cifar10_sensitivity.py --load_stage_a outputs/denoising_analysis_v5/stage_a_ckpt.pt --amp
 python run_5datasets_sensitivity.py
 ```
-
-## Main Results (Table 2)
-
-| Metric | Caltech-2V | CIFAR-10 | Caltech101 | CIFAR-100 | YTF50 | CCV |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ACC (%)** | 66.64 | 82.49 | 56.44 | 44.52 | 84.00 | 31.57 |
-| **NMI (%)** | 55.46 | 72.22 | 79.60 | 41.90 | 88.24 | 25.92 |
-| **ARI (%)** | 47.00 | 68.19 | 40.12 | 28.02 | 74.63 | 13.43 |

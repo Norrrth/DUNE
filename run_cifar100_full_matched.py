@@ -1,4 +1,4 @@
-"""Strictly Matched-Initialization Full DUNE (lambda4 = 0.5) on CIFAR-100 (ResNet-18, 20 coarse classes).
+﻿"""Strictly Matched-Initialization Full DUNE (lambda4 = 0.5) on CIFAR-100 (ResNet-18, 20 coarse classes).
 Uses the EXACT same Stage A checkpoint (outputs/dune_5datasets/cifar100_stage_a_ckpt.pt),
 same RNG sequence, same DataLoader, and same Stage B protocol as run_table3_row8_6datasets.py (lambda4 = 0.0)
 and run_figure3_wo_edl_6datasets.py (w/o EDL Softmax), differing ONLY in lambda4 = 0.5 (Full DUNE).
@@ -23,7 +23,7 @@ from emd_up.utils import (
     compute_uncertainty_weights_split,
     kmeans_pseudo_labels,
 )
-from run_dune_5datasets import MultiViewCIFAR100Coarse
+from emd_up.components import MultiViewCIFAR100Coarse
 from run_experiment import (
     IndexedDataset,
     extract_features,

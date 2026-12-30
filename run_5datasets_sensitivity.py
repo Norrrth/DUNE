@@ -1,4 +1,4 @@
-"""5x5 (tau_h, tau_p) Parameter Sensitivity Sweep across the 5 Remaining Benchmarks
+﻿"""5x5 (tau_h, tau_p) Parameter Sensitivity Sweep across the 5 Remaining Benchmarks
 (Caltech-2V, Caltech101, CCV, CIFAR-100, YTF50) matching the exact protocol & visual style
 of run_cifar10_sensitivity.py (CIFAR-10 already freshly completed).
 
@@ -41,7 +41,7 @@ from emd_up.utils import (
     compute_uncertainty_weights_split,
     kmeans_pseudo_labels,
 )
-from run_dune_5datasets import MultiViewCIFAR100Coarse, VectorViewAE
+from emd_up.components import MultiViewCIFAR100Coarse, VectorViewAE
 from run_experiment import (
     IndexedDataset,
     extract_features,

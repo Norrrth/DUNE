@@ -1,4 +1,4 @@
-"""Figure 3 Ablation: Genuine w/o EDL (Standard Softmax Head, No Dirichlet, All Uncertainty Weights = 1, No L_evid)
+﻿"""Figure 3 Ablation: Genuine w/o EDL (Standard Softmax Head, No Dirichlet, All Uncertainty Weights = 1, No L_evid)
 across ALL 6 Datasets using the EXACT same best per-dataset hyperparameters, encoders, and Stage A protocol as Full DUNE:
   - Caltech-2V : c2v_tau05_norec_dsup_ep80 (SoftmaxHead, w=1, no L_evid)
   - CIFAR-10   : already completed in outputs/wo_edl_ablation/wo_edl_summary.json (43.1240 / 30.6087 / 19.2672)
@@ -41,7 +41,7 @@ from emd_up.utils import (
 )
 from run_ccv_push30 import SphericalViewAE, load_ccv_std
 from run_ccv_v5 import loss_margin_contrastive
-from run_dune_5datasets import MultiViewCIFAR100Coarse, VectorViewAE, load_ytf_10k
+from emd_up.components import MultiViewCIFAR100Coarse, VectorViewAE, load_ytf_10k
 from run_experiment import (
     IndexedDataset,
     _build_optimizer_and_scheduler,

@@ -1,4 +1,4 @@
-"""Table 3 Row (8) Ablation: Full Loss w/o L_evid (lambda4 = 0.0) across ALL 6 Datasets,
+﻿"""Table 3 Row (8) Ablation: Full Loss w/o L_evid (lambda4 = 0.0) across ALL 6 Datasets,
 using the EXACT best-performing hyperparameters, encoder, and Stage A protocol of each dataset:
   - Caltech-2V : c2v_tau05_norec_dsup_ep80 (with lambda4 = 0.0 in Stage B)
   - CIFAR-10   : already completed in outputs/rebuttal_ablations/rebuttal_ablations_summary.json (79.0620 / 67.2169 / 62.6685)
@@ -43,7 +43,7 @@ from emd_up.utils import (
 )
 from run_ccv_push30 import SphericalViewAE, load_ccv_std
 from run_ccv_v5 import ScaledEvidenceHead, loss_margin_contrastive
-from run_dune_5datasets import MultiViewCIFAR100Coarse, VectorViewAE, load_ytf_10k
+from emd_up.components import MultiViewCIFAR100Coarse, VectorViewAE, load_ytf_10k
 from run_experiment import (
     IndexedDataset,
     extract_features,

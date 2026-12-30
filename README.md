@@ -18,18 +18,25 @@ DUNE/
 │   ├── __init__.py
 │   ├── datasets.py                  # Multi-view dataset loaders & augmentations
 │   ├── models.py                    # ResNet-18 backbone, SharedViewEncoder, EvidenceHead
+│   ├── components.py                # VectorViewAE & MultiViewCIFAR100Coarse utilities
 │   ├── losses.py                    # L_ref, L_dist, L_feat, L_clus, L_evid, L_bal
 │   └── utils.py                     # Dual uncertainty weights, Hungarian alignment, metrics
 ├── common_utils.py                  # Unified multi-view loader & clustering evaluation
 ├── run_experiment.py                # Core training pipeline (Stage A, Warmup, Stage B)
+├── run_table2_multiseed_6datasets.py # Table 2: 5-seed DUNE evaluation across all 6 datasets
+├── run_all_baselines_5seed.py       # Table 2: 5-seed Scheme A evaluation for all 14 baselines
+├── tune_caltech_top1.py             # Caltech101 5-seed canonical configuration
+├── tune_caltech_top1_v2.py          # Caltech-2V 5-seed canonical configuration (StandardViewAE)
+├── run_table3_5seed_all6.py         # Table 3: 5-seed component-wise ablation (all 6 datasets, 1/2-GPU)
+├── run_table3_rows1to7_5datasets.py # Table 3 Rows 1-7 helper module
+├── run_sync_caltech_t3_f3.py        # Synchronized Table 3 & Figure 3 for Caltech-2V / Caltech101
 ├── run_infonce_full.py              # Full DUNE on CIFAR-10
-├── run_dune_5datasets.py            # Full DUNE on Caltech-2V, Caltech101, CCV, CIFAR-100
 ├── run_cifar100_full_matched.py     # Matched ResNet-18 DUNE on CIFAR-100 (20 superclasses)
 ├── run_ytf50_dune.py                # Full DUNE on YTF50 (Stage A + Stage B)
 ├── run_ytf50_300ep_mid.py           # Final YTF50 Stage B refinement (300-ep Stage A)
 ├── run_denoising_analysis.py        # Pseudo-label denoising & uncertainty-error diagnostics
 ├── run_fig4_infonce_30noise.py      # 30% synthetic noise stress test (Figure 4 & Table 4)
-├── run_rebuttal_ablations.py        # Component-wise & dual-uncertainty ablations (Table 3/4)
+├── run_rebuttal_ablations.py        # CIFAR-10 component-wise & dual-uncertainty ablations (Table 4)
 ├── run_table3_row8_6datasets.py     # Table 3 Row (8): Full Loss w/o L_evid
 ├── run_ytf50_ablations.py           # YTF50 matched w/o L_evid and w/o EDL ablations
 ├── run_figure3_wo_edl_6datasets.py  # Figure 3: w/o EDL (Softmax) baseline across datasets
@@ -63,28 +70,25 @@ Place datasets under `./data/`:
 
 ## Reproducing Paper Results
 
-### 1. Main Benchmark Evaluations (Table 2)
+### 1. Main 5-Seed Benchmark Evaluations (Table 2)
 ```bash
-# CIFAR-10 (Stage A 500 ep + Stage B 50 ep)
-python run_infonce_full.py
+# DUNE across all 6 datasets (5 random seeds: 42, 43, 44, 45, 46)
+python run_table2_multiseed_6datasets.py
+python tune_caltech_top1.py
+python tune_caltech_top1_v2.py
 
-# Caltech-2V, Caltech101, CCV, and CIFAR-100
-python run_dune_5datasets.py
-python run_cifar100_full_matched.py
-
-# YTF50 (Stage A 300 ep + Stage B 40 ep)
-python run_ytf50_dune.py --stage_a_epochs 300 --stage_b_epochs 40 --output_dir outputs/dune_ytf50_300ep
-python run_ytf50_300ep_mid.py
+# All 14 competing baselines under unified Scheme A (5 random seeds)
+python run_all_baselines_5seed.py
 ```
 
-### 2. Ablation Studies & EDL Paradigm Comparison (Table 3 & Figure 3)
+### 2. 5-Seed Ablation Studies & EDL Paradigm Comparison (Table 3 & Figure 3)
 ```bash
-# Table 3 component-wise ablations & Row (8) w/o L_evid
-python run_rebuttal_ablations.py
-python run_table3_row8_6datasets.py
+# Table 3: 5-seed component-wise ablation across all 6 datasets (supports --shard 0/1 for 2 GPUs)
+python run_table3_5seed_all6.py
 
 # Figure 3: w/o EDL (Softmax) vs. w/ EDL (Full DUNE)
 python run_figure3_wo_edl_6datasets.py
+python run_sync_caltech_t3_f3.py
 python run_ytf50_ablations.py
 python plot_figure3_edl.py
 ```
